@@ -444,3 +444,14 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new VocalWeedChopAudioProcessor();
 }
+if (auto stream = std::unique_ptr<juce::FileOutputStream> (tempFile.createOutputStream()))
+    {
+        auto writer = std::unique_ptr<juce::AudioFormatWriter> (
+            wavFormat.createWriterFor (stream.get(), currentSampleRate, 2, 24, {}, 0));
+
+        if (writer != nullptr)
+        {
+            stream.release();
+            writer->writeFromAudioSampleBuffer (captureBuffer, 0, len);
+        }
+    }

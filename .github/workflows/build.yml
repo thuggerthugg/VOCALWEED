@@ -1,0 +1,32 @@
+name: Build VocalWeedChop VST3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout plugin source
+        uses: actions/checkout@v4
+
+      - name: Clone JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          path: JUCE
+          fetch-depth: 1
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target VocalWeedChop_VST3
+
+      - name: Upload VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VocalWeedChop-VST3-Windows
+          path: build/VocalWeedChop_artefacts/Release/VST3/Vocal Weed Chop.vst3

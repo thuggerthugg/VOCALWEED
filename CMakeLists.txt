@@ -1,6 +1,6 @@
 ﻿cmake_minimum_required(VERSION 3.22)
 project(VocalWeedChop VERSION 1.0.0)
-add_subdirectory("D:/JUCE" JUCE)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/JUCE" JUCE)
 juce_add_plugin(VocalWeedChop
     COMPANY_NAME "YourStudio"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
